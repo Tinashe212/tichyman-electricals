@@ -1,0 +1,435 @@
+ {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tichyman Electricals</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #1a3c6e;
+      --blue-light: #2557a7;
+      --gold: #f0a500;
+      --grey: #4a4a4a;
+      --light: #f5f7fa;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--grey); overflow-x: hidden; }
+
+    /* ── Navbar ── */
+    .navbar {
+      background: rgba(26, 60, 110, 0.97) !important;
+      backdrop-filter: blur(10px);
+      padding: 1rem 0;
+      transition: all 0.3s ease;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+    }
+    .navbar.scrolled {
+      padding: 0.5rem 0;
+      background: rgba(26, 60, 110, 1) !important;
+    }
+    .navbar-brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: white !important;
+      letter-spacing: -0.5px;
+    }
+    .navbar-brand span { color: var(--gold); }
+    .nav-link {
+      color: rgba(255,255,255,0.85) !important;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 0.5rem 1rem !important;
+      border-radius: 6px;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 50%;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    .nav-link:hover::after { width: 60%; }
+    .nav-link:hover { color: white !important; }
+    .nav-cta {
+      background: var(--gold) !important;
+      color: #1a1a1a !important;
+      font-weight: 700 !important;
+      border-radius: 8px !important;
+      padding: 0.5rem 1.2rem !important;
+      transition: all 0.3s ease !important;
+    }
+    .nav-cta:hover {
+      background: #e09400 !important;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(240,165,0,0.4) !important;
+    }
+    .nav-cta::after { display: none !important; }
+
+    /* ── Page load animation ── */
+    .page-wrapper { animation: fadeInUp 0.5s ease both; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Cards ── */
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-radius: 12px !important;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(26,60,110,0.12) !important;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.15);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn:hover::after { opacity: 1; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+    .btn-primary:hover {
+      background: var(--blue-light);
+      border-color: var(--blue-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(26,60,110,0.35);
+    }
+    .btn-warning {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #1a1a1a;
+    }
+    .btn-warning:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(240,165,0,0.4);
+    }
+
+    /* ── Section headings ── */
+    .section-title {
+      color: var(--blue);
+      font-weight: 800;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 50px; height: 4px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 8px auto 0;
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Back to top ── */
+    #backToTop {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      background: var(--blue);
+      color: white;
+      border: none;
+      width: 45px; height: 45px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+      box-shadow: 0 4px 15px rgba(26,60,110,0.4);
+    }
+    #backToTop.show { opacity: 1; transform: translateY(0); }
+    #backToTop:hover { background: var(--blue-light); transform: translateY(-3px); }
+
+    /* ── Page loader ── */
+    #loader {
+      position: fixed; inset: 0;
+      background: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #loader.hide { opacity: 0; visibility: hidden; }
+    .loader-bolt {
+      font-size: 3rem;
+      color: var(--gold);
+      animation: pulse 0.8s ease infinite alternate;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); opacity: 0.7; }
+      to   { transform: scale(1.2); opacity: 1; }
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--blue);
+      color: rgba(255,255,255,0.85);
+      padding: 3rem 0 1.5rem;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { color: white; }
+    .footer-divider {
+      border-color: rgba(255,255,255,0.15);
+      margin: 1.5rem 0;
+    }
+
+    /* ── Ripple effect ── */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      transform: scale(0);
+      animation: ripple-anim 0.6s linear;
+      pointer-events: none;
+    }
+    @keyframes ripple-anim {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+   /* ── Mobile Fixes ── */
+@media (max-width: 768px) {
+  .display-3 { font-size: 2.2rem !important; }
+  .display-4 { font-size: 1.9rem !important; }
+  .display-5 { font-size: 1.7rem !important; }
+
+  section { padding: 60px 0 !important; }
+
+  .navbar-brand span {
+    font-size: 0.95rem !important;
+  }
+
+  .btn-lg {
+    font-size: 0.95rem !important;
+    padding: 0.6rem 1.2rem !important;
+  }
+
+  /* Stack hero buttons vertically on mobile */
+  .hero-btns {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  .hero-btns .btn { width: 100%; max-width: 280px; }
+
+  /* Cards full width on small screens */
+  .card { margin-bottom: 0; }
+
+  /* Footer text smaller */
+  footer p, footer a { font-size: 0.85rem; }
+
+  /* Floating WhatsApp — move up slightly on mobile */
+  a[href*="wa.me"] { bottom: 20px !important; left: 15px !important; }
+
+  /* Back to top closer to edge */
+  #backToTop { bottom: 20px; right: 15px; }
+
+  /* Stats bar wrap nicely */
+  .stats-bar .col-6 { border-bottom: 1px solid rgba(26,60,110,0.1); }
+}
+
+@media (max-width: 480px) {
+  .display-3 { font-size: 1.8rem !important; }
+  .navbar-brand img { height: 35px !important; }
+}
+  </style>
+</head>
+<body>
+
+<!-- Page Loader -->
+<div id="loader">
+  <div class="text-center">
+    <div class="loader-bolt"><i class="fas fa-bolt"></i></div>
+    <p class="text-white mt-3 fw-semibold" style="letter-spacing:2px; font-size:0.8rem;">TICHYMAN ELECTRICALS</p>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+   <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'home' %}">
+      {% load static %}
+      <img src="{% static 'images/logo.jpeg' %}" alt="Tichyman Electricals"
+           style="height:45px; width:auto; object-fit:contain;">
+      <span style="font-size:1.1rem; font-weight:800; color:white; letter-spacing:-0.3px; line-height:1.2;">
+        Tichy<span style="color:var(--gold);">man</span><br>
+        <span style="font-size:0.65rem; font-weight:500; opacity:0.8; letter-spacing:1px;">ELECTRICALS</span>
+      </span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="fas fa-bars text-white"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'services' %}">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'gallery' %}">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'testimonials' %}">Testimonials</a></li>
+        <li class="nav-item ms-2">
+          <a class="nav-link nav-cta" href="{% url 'contact' %}">Get a Quote</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+{% if messages %}
+<div class="container mt-3">
+  {% for message in messages %}
+  <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm" role="alert">
+    <i class="fas fa-check-circle me-2"></i>{{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="page-wrapper">
+  {% block content %}{% endblock %}
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="text-white fw-bold mb-3">
+          <i class="fas fa-bolt me-2" style="color:var(--gold);"></i>Tichyman Electricals
+        </h5>
+        <p style="font-size:0.9rem;">Professional electrical services in Zimbabwe. Licensed, reliable and always on time.</p>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+        <ul class="list-unstyled" style="font-size:0.9rem;">
+          <li class="mb-1"><a href="{% url 'services' %}">Our Services</a></li>
+          <li class="mb-1"><a href="{% url 'gallery' %}">Gallery</a></li>
+          <li class="mb-1"><a href="{% url 'about' %}">About Us</a></li>
+          <li class="mb-1"><a href="{% url 'contact' %}">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white fw-bold mb-3">Contact</h6>
+        <p style="font-size:0.9rem;">
+          <i class="fas fa-phone me-2" style="color:var(--gold);"></i>+263 77 330 5417<br>
+          <i class="fab fa-whatsapp me-2 mt-2" style="color:var(--gold);"></i>0786 886 101<br>
+          <i class="fas fa-envelope me-2 mt-2" style="color:var(--gold);"></i>mupatinashe21@gmail.com<br>
+          <i class="fas fa-map-marker-alt me-2 mt-2" style="color:var(--gold);"></i>124 Madheu Complex,<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Murambinda, Buhera
+        </p>
+        <div class="mt-3 d-flex gap-3">
+          <a href="https://wa.me/2630786886101" target="_blank"
+             style="width:36px; height:36px; background:rgba(255,255,255,0.1); border-radius:8px; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.3s;"
+             onmouseover="this.style.background='#25D366'; this.style.transform='translateY(-3px)'"
+             onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.transform='translateY(0)'">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <p class="text-center mb-0" style="font-size:0.85rem;">
+      &copy; 2026 Tichyman Electricals. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="backToTop" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ── Page loader ──
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('loader').classList.add('hide'), 600);
+  });
+
+  // ── Sticky navbar shrink on scroll ──
+  window.addEventListener('scroll', () => {
+    const navbar = document.querySelector('.navbar');
+    const backToTop = document.getElementById('backToTop');
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+    backToTop.classList.toggle('show', window.scrollY > 300);
+  });
+
+  // ── Back to top ──
+  document.getElementById('backToTop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Ripple effect on buttons ──
+  document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const ripple = document.createElement('span');
+      ripple.classList.add('ripple');
+      const rect = this.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+      ripple.style.top  = (e.clientY - rect.top  - size/2) + 'px';
+      this.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+  });
+
+  // ── Active nav link ──
+  const currentPath = window.location.pathname;
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (link.getAttribute('href') === currentPath) {
+      link.classList.add('active-page');
+    }
+  });
+</script>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

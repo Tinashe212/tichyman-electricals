@@ -1,0 +1,1 @@
+web: gunicorn tichyman.wsgi --log-file -

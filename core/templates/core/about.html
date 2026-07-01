@@ -1,0 +1,80 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<section style="background-color: #1a3c6e; color: white; padding: 80px 0;">
+  <div class="container text-center">
+    <h1 class="display-5 fw-bold">About Tichyman Electricals</h1>
+    <p class="lead">Built on trust, precision and years of experience.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-md-6">
+        <h2 class="fw-bold mb-3" style="color:#1a3c6e;">Who We Are</h2>
+        <p>Tichyman Electricals is a professional electrical company providing high-quality electrical services to residential, commercial and industrial clients.</p>
+        <p>We are committed to safety, quality workmanship and customer satisfaction in every project we undertake — big or small.</p>
+        <a href="{% url 'contact' %}" class="btn btn-primary mt-2">Get in Touch</a>
+      </div>
+      <div class="col-md-6">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="card border-0 shadow-sm text-center p-4">
+              <h2 class="fw-bold" style="color:#1a3c6e;">10+</h2>
+              <p class="mb-0 text-muted">Years Experience</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="card border-0 shadow-sm text-center p-4">
+              <h2 class="fw-bold" style="color:#1a3c6e;">500+</h2>
+              <p class="mb-0 text-muted">Projects Done</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="card border-0 shadow-sm text-center p-4">
+              <h2 class="fw-bold" style="color:#1a3c6e;">100%</h2>
+              <p class="mb-0 text-muted">Satisfaction</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="card border-0 shadow-sm text-center p-4">
+              <h2 class="fw-bold" style="color:#1a3c6e;">24/7</h2>
+              <p class="mb-0 text-muted">Support</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5" style="background-color:#f5f7fa;">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-4" style="color:#1a3c6e;">Why Choose Us</h2>
+    <div class="row g-4 text-center">
+      <div class="col-md-3">
+        <i class="fas fa-shield-alt fa-2x mb-3" style="color:#1a3c6e;"></i>
+        <h6 class="fw-bold">Licensed & Certified</h6>
+        <p class="text-muted small">Fully certified electricians you can trust.</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fas fa-clock fa-2x mb-3" style="color:#1a3c6e;"></i>
+        <h6 class="fw-bold">On-Time Delivery</h6>
+        <p class="text-muted small">We respect your time and meet deadlines.</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fas fa-dollar-sign fa-2x mb-3" style="color:#1a3c6e;"></i>
+        <h6 class="fw-bold">Affordable Rates</h6>
+        <p class="text-muted small">Quality work at competitive prices.</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fas fa-headset fa-2x mb-3" style="color:#1a3c6e;"></i>
+        <h6 class="fw-bold">24/7 Support</h6>
+        <p class="text-muted small">We're always available when you need us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
