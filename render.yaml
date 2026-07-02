@@ -3,8 +3,10 @@ services:
     name: tichyman-electricals
     env: python
     plan: free
-    buildCommand: "pip install -r requirements.txt"
-    startCommand: "gunicorn tichyman.wsgi:application"
+    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput"
+    startCommand: "gunicorn tichyman.wsgi:application --bind 0.0.0.0:$PORT"
+    preDeployCommand: "python manage.py migrate --noinput"
+    healthCheckPath: "/"
     envVars:
       - key: DJANGO_SETTINGS_MODULE
         value: tichyman.settings
