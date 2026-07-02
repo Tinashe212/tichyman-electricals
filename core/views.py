@@ -1,3 +1,5 @@
+import os
+from django.core.mail import send_mail
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from .models import Service, Project, Testimonial
@@ -35,8 +37,26 @@ def contact(request):
     if request.method == 'POST':
         form = ContactForm(request.POST)
         if form.is_valid():
-            form.save()
-            messages.success(request, "Message sent! We'll get back to you shortly.")
+            contact_message = form.save()
+            recipient = os.getenv('CONTACT_EMAIL', 'your-email@example.com')
+            try:
+                send_mail(
+                    subject=f'New contact message from {contact_message.name}',
+                    message=(
+                        f'Name: {contact_message.name}\n'
+                        f'Email: {contact_message.email}\n'
+                        f'Phone: {contact_message.phone or "N/A"}\n'
+                        f'Service Needed: {contact_message.service_needed or "N/A"}\n\n'
+                        f'Message:\n{contact_message.message}'
+                    ),
+                    from_email=os.getenv('DEFAULT_FROM_EMAIL', 'webmaster@localhost'),
+                    recipient_list=[recipient],
+                    fail_silently=False,
+                )
+            except Exception:
+                messages.warning(request, 'Message saved, but email could not be sent at this time.')
+            else:
+                messages.success(request, "Message sent! We'll get back to you shortly.")
             return redirect('contact')
     else:
         form = ContactForm()

@@ -1,1 +1,1 @@
-web: gunicorn tichyman.wsgi --log-file -
+web: gunicorn tichyman.wsgi:application --log-file -
